@@ -1,11 +1,21 @@
-Branch 3.28
-~~~~~~~~~~~
+Release 3.28.1
+~~~~~~~~~~~~~~
 
-The following bugs have been fixed or resolved on this branch.
+This point release contains various fixes and a small new feature, the
+GDB target valgrind support. This point release is also the last to
+ship with the experimental valgrind-di-server and the nanoMIPS/Linux
+port. Both will be removed in the next major Valgrind release.
+
+To replace the valgrind-di-server we recommend the elfutils debuginfod
+server for which Valgrind contains support on the various Linux ports
+since the 3.20.0 release when configured with --enable-debuginfod=yes.
+
+The following bugs have been fixed or resolved in this point release.
 
 380202  Assertion failure for cache line size on aarch64 (cls == 32)
 398569  invalid reads reported in libarmmem memcmp when using strings
 508932  mips: Fix IROps implementation
+519604  Fix undeclared identifier VKI_F_ADDFILESIGS on OS X 10.8
 523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
 527435  Add "target valgrind" wrapper
@@ -19,6 +29,17 @@ The following bugs have been fixed or resolved on this branch.
 528632  Solaris: match file_buffer_malloc suppression for 64-bit libc
 528741  FreeBSD: add support for sysarch 130 (AMD64_GET_GSBASE)
 529369  Darwin: fix posix_spawn syscall wrapper
+n-i-bz  filter_gdb: Filter switching threads with multiple digits
+n-i-bz  mips64: Support Iop_CmpLE64U in the backend
+n-i-bz  mips: Add missing open_tree_attr syscall definition
+n-i-bz  Darwin DRD: add a couple of suppressions for 10.14
+n-i-bz  Solaris DRD: add check for pthread_mutexattr_gettype
+n-i-bz  FreeBSD suppression: add a couple for FreeBSD 16
+n-i-bz  FreeBSD DRD: broaden fun:_Unwind_GetCFA suppression
+n-i-bz  Solaris suppressions: update for getaddrinfo
+n-i-bz  Solaris helgrind: make pthread_cond_timedwait wrap illumos only
+n-i-bz  Fix DebugInfo storage addLoc merges
+n-i-bz  arm64: Add ML_(get_CFA) support
 
 
 To see details of a given bug, visit
